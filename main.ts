@@ -12,6 +12,18 @@ const explanation = [
   "and the best ones win prize money — the judges never sleep.",
 ].join(" ");
 
+// Gate guard: the explanation must stay inside the contest's length
+// budget — a grandma explanation that needs its own explanation fails.
+function assertExplanationLength(text: string, maxChars: number): void {
+  if (text.trim().length === 0) {
+    throw new Error("explanation must not be blank");
+  }
+  if (text.length > maxChars) {
+    throw new Error(`explanation is ${text.length} chars, gate allows ${maxChars}`);
+  }
+}
+assertExplanationLength(explanation, 280);
+
 const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(destination, { recursive: true });
 writeFileSync(join(destination, "entry.txt"), `${explanation}\n`, "utf8");
